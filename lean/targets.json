@@ -9,5 +9,35 @@
   "harness_revision": "c3cc674c329f4bbd68aeccbe70e4f853dbaeba06",
   "repository": "lean4human/L4H-20261223-040309-5C1D-SloaneEdgeCoprimeSpiralTable",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "1963fe19630a41601655d5e59c2966ebbf2cab737e620f415a364dcf03d3ac28",
+      "source": {
+        "revision": "b8ffaf79bd1995f75e0959032e3f04b3bc48d3c8",
+        "path": "README.md",
+        "sha256": "45e153a45eba4d50c6dad332a38d98b050e89d0d0c1217799bb80dfc28406607",
+        "authors": [
+          "N. J. A. Sloane",
+          "Jon E. Schoenfield",
+          "Reinhard Zumkeller"
+        ],
+        "locator": "OEIS A257340, revision 17, lines two to six, eight to thirty, thirty-four to thirty-six, initial values, extended table and square diagram",
+        "prior_credit": "N. J. A. Sloane supplied the initial list. Jon E. Schoenfield extended it in revision seven. Reinhard Zumkeller supplied the table and central diagram in revisions nine and ten."
+      },
+      "reading": {
+        "en": {
+          "statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nThe first $10000$ terms equal the second column of Reinhard Zumkeller’s table in OEIS A257340. The central $9\\times9$ square has the labels in his diagram, read from north to south and from west to east within a row. The first eleven terms are $1$ through $11$ in order. The next five are $13,12,17,15,14$. The last term of the table is $9908$.\n\nThe statement stores the table in one hundred rows of one hundred entries each. Read three letters per entry in base $52$, most significant digit first. Uppercase A through Z represent zero through twenty-five, and lowercase a through z represent twenty-six through fifty-one. For example, AAB represents one.",
+          "title": "The first ten thousand entries and central square of Sloane’s spiral with coprime side neighbours",
+          "value": "The diagram fixes the direction of the walk and the neighbour rule. The table records the least legal choice at each of the first ten thousand positions."
+        },
+        "zh": {
+          "statement": "在方格纸的原点写下 $1$。先向右走一格，再向下走一格，接着向左两格、向上两格、向右三格、向下三格，如此沿顺时针方向绕行。每走完一段就右转，每种长度连续使用两次，再增加一格。到达新格时，填入尚未用过且与所有共边已填邻格中的数都互素的最小正整数。按填写顺序读出数列。\n\n前 $10000$ 项等于 Reinhard Zumkeller 在 OEIS A257340 所附数表的第二列。以原点为中心的 $9\\times9$ 个格子与他的图示一致，按从上到下、每行从左到右的顺序读取。前十一项依次为 $1$ 到 $11$，接下来五项为 $13,12,17,15,14$。附表末项是 $9908$。\n\n命题文件将数表按顺序排成一百行，每行一百项。每项用三个字母按 $52$ 进制记录，高位在左。大写 A 至 Z 表示零至二十五，小写 a 至 z 表示二十六至五十一。例如 AAB 表示一。",
+          "title": "Sloane 共边互素方螺旋的前一万项和中心方阵",
+          "value": "图示确定行走方向和邻格规则，数表逐项记录前一万格的最小可用值。"
+        }
+      }
+    }
+  }
 }
