@@ -12,20 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "1963fe19630a41601655d5e59c2966ebbf2cab737e620f415a364dcf03d3ac28",
-      "source": {
-        "revision": "b8ffaf79bd1995f75e0959032e3f04b3bc48d3c8",
-        "path": "README.md",
-        "sha256": "45e153a45eba4d50c6dad332a38d98b050e89d0d0c1217799bb80dfc28406607",
-        "authors": [
-          "N. J. A. Sloane",
-          "Jon E. Schoenfield",
-          "Reinhard Zumkeller"
-        ],
-        "locator": "OEIS A257340, revision 17, lines two to six, eight to thirty, thirty-four to thirty-six, initial values, extended table and square diagram",
-        "prior_credit": "N. J. A. Sloane supplied the initial list. Jon E. Schoenfield extended it in revision seven. Reinhard Zumkeller supplied the table and central diagram in revisions nine and ten."
-      },
       "reading": {
         "en": {
           "statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nThe first $10000$ terms equal the second column of Reinhard Zumkeller’s table in OEIS A257340. The central $9\\times9$ square has the labels in his diagram, read from north to south and from west to east within a row. The first eleven terms are $1$ through $11$ in order. The next five are $13,12,17,15,14$. The last term of the table is $9908$.\n\nThe statement stores the table in one hundred rows of one hundred entries each. Read three letters per entry in base $52$, most significant digit first. Uppercase A through Z represent zero through twenty-five, and lowercase a through z represent twenty-six through fifty-one. For example, AAB represents one.",
@@ -37,7 +23,45 @@
           "title": "Sloane 共边互素方螺旋的前一万项和中心方阵",
           "value": "图示确定行走方向和邻格规则，数表逐项记录前一万格的最小可用值。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Indices zero through 9999 correspond to source rows one through 10000. Each row of the encoding contains one hundred fields of three base-52 letters. The nine picture rows start at height four and end at minus four. The first eighty-one cells fill that square. Later values are unconstrained.",
+        "correspondence": {
+          "conclusion": "Each of the ten thousand table entries and every one of the eighty-one displayed cells agrees with the greedy rule.",
+          "correspondence": "After the centre, the ring radius is half the integer square root of the index plus one, with the addition performed before division and the quotient rounded down. Each ring starts just below its northeast corner, at the square of the preceding odd side length. Its right, bottom, left and top sides contribute twice the radius each. Absolute coordinate differences sum to one for exactly the four side neighbours. Earlier indices enforce both global distinctness and local coprimality. The choice must be eligible and no larger than any eligible value. Indices zero through 9999 correspond to source rows one through 10000. Each row of the encoding contains one hundred fields of three base-52 letters. The nine picture rows start at height four and end at minus four. The first eighty-one cells fill that square. Later values are unconstrained.",
+          "definitions": "The positive coordinate directions are east and north. Neighbours share a side. Contact at a corner imposes no condition. The centre is term one and has internal index zero.",
+          "hypotheses": "The ten thousand positions starting with the centre, including the central square of side nine.",
+          "reviewer": "site-review-PccbyLA0bP4tjkK5vmzBr3SJtmSTexQkLBTPEezLgpY",
+          "scope": "Indices zero through 9999 correspond to source rows one through 10000. Each row of the encoding contains one hundred fields of three base-52 letters. The nine picture rows start at height four and end at minus four. The first eighty-one cells fill that square. Later values are unconstrained.",
+          "source_statement": "Start at the origin of the square lattice and write $1$. Move one step east, one south, two west, two north, three east, three south, and continue clockwise. Turn right after each run and use each successive positive run length twice. At every new cell write the least positive integer that has not appeared and is coprime to each number in an already filled cell sharing an edge with it. Read the labels in order of placement.\n\nThe first $10000$ terms equal the second column of Reinhard Zumkeller’s table in OEIS A257340. The central $9\\times9$ square has the labels in his diagram, read from north to south and from west to east within a row. The first eleven terms are $1$ through $11$ in order. The next five are $13,12,17,15,14$. The last term of the table is $9908$.\n\nThe statement stores the table in one hundred rows of one hundred entries each. Read three letters per entry in base $52$, most significant digit first. Uppercase A through Z represent zero through twenty-five, and lowercase a through z represent twenty-six through fifty-one. For example, AAB represents one."
+        },
+        "dependencies": "Integer coordinates, integer square roots, coprimality and lists of base-52 digits.",
+        "domains": "The positive coordinate directions are east and north. Neighbours share a side. Contact at a corner imposes no condition. The centre is term one and has internal index zero.",
+        "evidence": {
+          "audit_sha256": "19b323c8116d6ae4f64b47330480e659fae191ae8a41e56be3bd7e652baf9c69",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1689fcf7633aeed8f807202cc81af0c7aa2c0c977e026d0e74a983f7320b22a"
+        },
+        "nonvacuity": "The first two steps after the centre give two and three. Existence for the whole sequence has been established separately in Open Math Agents.",
+        "preparer": "site-publication-b8ffaf79bd1995f75e0959032e3f04b3bc48d3c8",
+        "reviewer": "site-review-PccbyLA0bP4tjkK5vmzBr3SJtmSTexQkLBTPEezLgpY",
+        "source_sha256": "45e153a45eba4d50c6dad332a38d98b050e89d0d0c1217799bb80dfc28406607",
+        "target_digest": "1963fe19630a41601655d5e59c2966ebbf2cab737e620f415a364dcf03d3ac28"
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane",
+          "Jon E. Schoenfield",
+          "Reinhard Zumkeller"
+        ],
+        "locator": "OEIS A257340, revision 17, lines two to six, eight to thirty, thirty-four to thirty-six, initial values, extended table and square diagram",
+        "path": "README.md",
+        "prior_credit": "N. J. A. Sloane supplied the initial list. Jon E. Schoenfield extended it in revision seven. Reinhard Zumkeller supplied the table and central diagram in revisions nine and ten.",
+        "revision": "b8ffaf79bd1995f75e0959032e3f04b3bc48d3c8",
+        "sha256": "45e153a45eba4d50c6dad332a38d98b050e89d0d0c1217799bb80dfc28406607"
+      },
+      "state": "ready",
+      "target_digest": "1963fe19630a41601655d5e59c2966ebbf2cab737e620f415a364dcf03d3ac28"
     }
   }
 }
